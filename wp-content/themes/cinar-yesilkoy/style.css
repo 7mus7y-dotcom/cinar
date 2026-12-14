@@ -1,7 +1,7 @@
 /*
 Theme Name: Çınar Yeşilköy
 Description: Custom residential project website for Çınar Yeşilköy.
-Version: 1.0.0
+Version: 1.1.0
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: cinar-yesilkoy
@@ -44,15 +44,83 @@ nav a:hover, .header-contact:hover, .text-link:hover { text-decoration: underlin
 .header-contact { border-bottom: 1px solid var(--sage); }
 .menu-toggle { color: inherit; border: 1px solid var(--sage); background: transparent; padding: .5rem .75rem; }
 
-.hero { background: var(--pine); color: var(--paper); }
-.hero-inner { display: grid; grid-template-columns: 5fr 8fr; align-items: center; min-height: min(49rem, 84svh); padding-block: clamp(1rem, 4vw, 4rem); }
-.hero-copy { padding-block: clamp(2rem, 6vw, 6rem); padding-right: 1rem; }
-.label { font-size: .75rem; letter-spacing: .17em; text-transform: uppercase; color: var(--sage); }
-h1 { margin-block: 1.2rem 2rem; font-size: clamp(3rem, 6.4vw, 7rem); line-height: .98; letter-spacing: -.065em; }
-h1 em { color: var(--sage); font-weight: 400; }
-.hero-media { position: relative; background: linear-gradient(135deg, #516550, #a08d6c); }
-.hero-media img { height: clamp(26rem, 68svh, 43rem); object-fit: cover; object-position: 63% center; }
-.hero-media figcaption { position: absolute; inset: auto 0 0 auto; padding: .45rem .75rem; color: white; background: var(--deep); font-size: .72rem; }
+.home {
+  --hero-header-height: 5rem;
+}
+.home .site-header {
+  margin-bottom: calc(-1 * var(--hero-header-height));
+  background: linear-gradient(180deg, #10251fe8, #10251f92 72%, #10251f00);
+}
+@supports (animation-timeline: scroll()) {
+  .home .site-header {
+    animation: header-on-scroll linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0px 145px;
+  }
+  @keyframes header-on-scroll {
+    to {
+      background: var(--deep);
+      box-shadow: 0 1px 0 #cee0cd26;
+    }
+  }
+}
+
+.hero {
+  position: relative;
+  display: grid;
+  isolation: isolate;
+  background: var(--pine);
+  color: var(--paper);
+}
+.hero-inner {
+  display: grid;
+  align-content: center;
+  min-height: calc(100vh - var(--wp-admin--admin-bar--height, 0px));
+  min-height: calc(100svh - var(--wp-admin--admin-bar--height, 0px));
+  padding-block: calc(var(--hero-header-height, 5rem) + 2.5rem) 4.75rem;
+}
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 45rem;
+}
+.hero .label {
+  font-size: .78rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--sage);
+}
+.hero h1 {
+  margin-block: 1rem 2rem;
+  font-size: clamp(4.25rem, 10vw, 9rem);
+  line-height: .87;
+  letter-spacing: -.07em;
+  text-shadow: 0 3px 24px #10251f8c;
+}
+.hero h1 em { color: var(--sage); }
+.hero-media { position: absolute; inset: 0; }
+.hero-media::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background:
+    linear-gradient(90deg, #10251fd9, #10251f65 47%, #10251f1a 78%),
+    linear-gradient(0deg, #10251f85, transparent 38%);
+}
+.hero-media img {
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% center;
+}
+.hero-media figcaption {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 0 auto;
+  padding: .45rem .75rem;
+  color: var(--paper);
+  background: var(--deep);
+  font-size: .72rem;
+}
 .button { display: inline-flex; align-items: center; gap: 1.5rem; color: var(--paper); background: var(--pine); border: 1px solid transparent; padding: .85rem 1.15rem; text-decoration: none; }
 .button-light { color: var(--ink); background: var(--sage); }
 .button:hover { background: var(--deep); color: var(--paper); border-color: currentColor; }
@@ -89,14 +157,29 @@ dialog img { max-height: 85svh; object-fit: contain; }
   html { scroll-padding-top: 6rem; }
   .header-inner { flex-wrap: wrap; padding-block: .75rem; }
   .header-inner nav { order: 3; width: 100%; gap: .35rem 1rem; }
-  .hero-inner, .split, .gallery-grid { grid-template-columns: 1fr; }
-  .hero-inner { padding-bottom: 1.25rem; }
-  .hero-copy { padding-block: 2rem; }
-  .hero-media img { height: clamp(16rem, 55vw, 25rem); }
+  .split, .gallery-grid { grid-template-columns: 1fr; }
+  .home:has(.menu-toggle[aria-expanded="true"]) .site-header {
+    background: var(--deep);
+    animation: none;
+  }
+  .home .header-inner { position: relative; }
+  .home .menu-toggle:not([hidden]) + nav {
+    position: absolute;
+    inset: 100% 0 auto;
+    padding: .75rem;
+    background: var(--deep);
+  }
+  .hero-inner { align-content: end; }
+  .hero h1 { font-size: clamp(3.35rem, 13vw, 6rem); }
+  .hero-media img { object-position: 65% center; }
+  .hero-media::after {
+    background: linear-gradient(0deg, #10251ff2, #10251f9e 34%, #10251f12 74%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .home .site-header { animation: none; }
 }
 
 main.shell h1 { font-size: clamp(2.5rem, 6vw, 5rem); }
