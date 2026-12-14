@@ -49,19 +49,7 @@
       </div>
     </section>
 
-    <section class="shell split section" id="planlar" aria-labelledby="plan-title">
-      <h2 id="plan-title"><?php esc_html_e( 'Daire planları', 'cinar-yesilkoy' ); ?></h2>
-      <div>
-        <p><?php esc_html_e( 'Onaylı daire planları ve metrekare bilgileri henüz bu önizlemeye eklenmedi.', 'cinar-yesilkoy' ); ?></p>
-        <details>
-          <summary><?php esc_html_e( 'Örnek planı inceleyin', 'cinar-yesilkoy' ); ?></summary>
-          <div class="plan" aria-label="<?php esc_attr_e( 'Temsili oda yerleşimi', 'cinar-yesilkoy' ); ?>">
-            <span><?php esc_html_e( 'Salon', 'cinar-yesilkoy' ); ?></span><span><?php esc_html_e( 'Mutfak', 'cinar-yesilkoy' ); ?></span><span><?php esc_html_e( 'Yatak odası', 'cinar-yesilkoy' ); ?></span><span><?php esc_html_e( 'Banyo', 'cinar-yesilkoy' ); ?></span>
-          </div>
-          <p class="note"><?php esc_html_e( 'Temsili şema. Çınar’a ait bir satış planı değildir.', 'cinar-yesilkoy' ); ?></p>
-        </details>
-      </div>
-    </section>
+    <?php get_template_part( 'template-parts/apartment-selector' ); ?>
 
     <section class="location section" id="konum" aria-labelledby="location-title">
       <div class="shell split">
