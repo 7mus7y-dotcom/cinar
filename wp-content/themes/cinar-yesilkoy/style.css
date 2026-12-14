@@ -1,0 +1,103 @@
+/*
+Theme Name: Çınar Yeşilköy
+Description: Custom residential project website for Çınar Yeşilköy.
+Version: 1.0.0
+Requires at least: 6.4
+Requires PHP: 7.4
+Text Domain: cinar-yesilkoy
+*/
+:root {
+  color-scheme: light;
+  --ink: #1b3028;
+  --pine: #19332b;
+  --deep: #10251f;
+  --paper: #f7f1e6;
+  --sand: #e9dfcc;
+  --sage: #cee0cd;
+  --line: #857e6c;
+  --serif: Georgia, "Times New Roman", serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 7rem; }
+body { margin: 0; color: var(--ink); background: var(--paper); font: 1rem/1.6 system-ui, sans-serif; }
+a { color: inherit; }
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #b86c40; outline-offset: 5px; }
+h1, h2, p, figure { margin: 0; }
+h1, h2, legend { font-family: var(--serif); font-weight: 400; }
+h2 { font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1.05; letter-spacing: -.05em; }
+img { display: block; width: 100%; }
+.shell { width: min(100% - clamp(2rem, 8vw, 10rem), 88rem); margin-inline: auto; }
+.skip { position: fixed; top: .5rem; left: .5rem; z-index: 5; padding: .75rem; background: var(--paper); transform: translateY(-150%); }
+.skip:focus { transform: none; }
+
+.site-header { position: sticky; top: var(--wp-admin--admin-bar--height, 0px); z-index: 2; color: var(--paper); background: var(--deep); }
+.header-inner, .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 5rem; }
+.wordmark { display: inline-flex; flex-direction: column; font: 2.2rem/.95 var(--serif); text-decoration: none; }
+.wordmark small { font: 600 .58rem/1 system-ui, sans-serif; letter-spacing: .19em; margin-top: .4rem; }
+nav { display: flex; flex-wrap: wrap; gap: clamp(1rem, 3vw, 3rem); }
+nav a, .header-contact, .footer-inner > a:last-child { font-size: .9rem; text-decoration: none; padding-block: .65rem; }
+nav a:hover, .header-contact:hover, .text-link:hover { text-decoration: underline; text-underline-offset: .35em; }
+.header-contact { border-bottom: 1px solid var(--sage); }
+.menu-toggle { color: inherit; border: 1px solid var(--sage); background: transparent; padding: .5rem .75rem; }
+
+.hero { background: var(--pine); color: var(--paper); }
+.hero-inner { display: grid; grid-template-columns: 5fr 8fr; align-items: center; min-height: min(49rem, 84svh); padding-block: clamp(1rem, 4vw, 4rem); }
+.hero-copy { padding-block: clamp(2rem, 6vw, 6rem); padding-right: 1rem; }
+.label { font-size: .75rem; letter-spacing: .17em; text-transform: uppercase; color: var(--sage); }
+h1 { margin-block: 1.2rem 2rem; font-size: clamp(3rem, 6.4vw, 7rem); line-height: .98; letter-spacing: -.065em; }
+h1 em { color: var(--sage); font-weight: 400; }
+.hero-media { position: relative; background: linear-gradient(135deg, #516550, #a08d6c); }
+.hero-media img { height: clamp(26rem, 68svh, 43rem); object-fit: cover; object-position: 63% center; }
+.hero-media figcaption { position: absolute; inset: auto 0 0 auto; padding: .45rem .75rem; color: white; background: var(--deep); font-size: .72rem; }
+.button { display: inline-flex; align-items: center; gap: 1.5rem; color: var(--paper); background: var(--pine); border: 1px solid transparent; padding: .85rem 1.15rem; text-decoration: none; }
+.button-light { color: var(--ink); background: var(--sage); }
+.button:hover { background: var(--deep); color: var(--paper); border-color: currentColor; }
+
+.section { padding-block: clamp(3.75rem, 9vw, 9rem); }
+.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(1.5rem, 7vw, 7rem); align-items: start; }
+.split p { max-width: 48ch; margin-block: .6rem 1.2rem; }
+.text-link { text-underline-offset: .35em; }
+.gallery { background: var(--sand); }
+.gallery h2 { margin-bottom: 1.4rem; }
+.filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.filters button { border: 1px solid var(--line); color: var(--ink); background: transparent; padding: .55rem .85rem; }
+.filters button[aria-pressed="true"] { background: var(--pine); color: var(--paper); }
+.gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2rem); }
+.gallery-grid img { aspect-ratio: 4 / 3; height: auto; object-fit: cover; }
+.gallery-grid figcaption { margin-top: .55rem; font-size: .85rem; }
+details { border-block: 1px solid var(--line); padding: 1rem 0; }
+summary { cursor: pointer; }
+.plan { display: grid; grid-template-columns: 3fr 2fr; gap: 3px; background: var(--ink); padding: 3px; margin-block: 1rem; }
+.plan span { background: var(--sand); padding: clamp(.6rem, 3vw, 2rem) .55rem; text-align: center; }
+.note { font-size: .875rem; }
+.location { background: var(--sage); }
+.enquiry fieldset { display: grid; gap: .85rem; padding: 1.4rem; border: 1px solid var(--line); margin: 0; min-width: 0; }
+.enquiry legend { font-size: 1.4rem; padding-inline: .4rem; }
+.enquiry input, .enquiry textarea { display: block; width: 100%; padding: .5rem; border: 1px solid var(--line); background: transparent; color: var(--ink); }
+.enquiry button { justify-self: start; opacity: .6; cursor: default; }
+footer { color: var(--paper); background: var(--deep); }
+dialog { padding: 0; border: 0; background: var(--deep); color: white; max-width: min(90vw, 70rem); }
+dialog::backdrop { background: #101913e8; }
+dialog img { max-height: 85svh; object-fit: contain; }
+.close-photo { position: absolute; right: .5rem; top: .5rem; border: 0; background: var(--deep); color: inherit; font-size: 1.5rem; width: 2.75rem; height: 2.75rem; }
+
+@media (max-width: 46rem) {
+  html { scroll-padding-top: 6rem; }
+  .header-inner { flex-wrap: wrap; padding-block: .75rem; }
+  .header-inner nav { order: 3; width: 100%; gap: .35rem 1rem; }
+  .hero-inner, .split, .gallery-grid { grid-template-columns: 1fr; }
+  .hero-inner { padding-bottom: 1.25rem; }
+  .hero-copy { padding-block: 2rem; }
+  .hero-media img { height: clamp(16rem, 55vw, 25rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+main.shell h1 { font-size: clamp(2.5rem, 6vw, 5rem); }
+.project-content img { height: auto; }
