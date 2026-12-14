@@ -1,0 +1,12 @@
+.apartment-section h2 { margin-bottom: 1.75rem; }
+.apartment-choice + .apartment-choice { border-top: 0; }
+.apartment-choice summary { padding: .5rem 0; font-weight: 650; }
+.apartment-layout { display: grid; grid-template-columns: 3fr 2fr; gap: 2rem; align-items: start; padding-block: .75rem; }
+.apartment-layout .plan { margin: 0; }
+.apartment-layout h3 { margin-block: .75rem .3rem; }
+.apartment-layout ul { padding-inline-start: 1.3rem; }
+.apartment-layout img { height: auto; }
+
+@media (max-width: 46rem) {
+  .apartment-layout { grid-template-columns: 1fr; gap: 1rem; }
+}
