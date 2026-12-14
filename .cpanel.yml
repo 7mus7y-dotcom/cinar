@@ -1,0 +1,14 @@
+---
+deployment:
+  tasks:
+    - >-
+      /bin/bash -eu -c '
+      preview=~/cinar-preview.peraproperty.com;
+      source=wp-content/themes/cinar-yesilkoy;
+      target="$preview/wp-content/themes/cinar-yesilkoy";
+      test -f "$preview/wp-load.php";
+      test -f "$source/style.css";
+      test "$(realpath -m "$target")" = "$target";
+      mkdir -p "$target";
+      rsync -a "$source/" "$target/"
+      '
