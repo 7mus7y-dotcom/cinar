@@ -1,0 +1,16 @@
+{
+  "steps": [
+    {
+      "step": "activateTheme",
+      "themeFolderName": "cinar-yesilkoy"
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require '/wordpress/wp-load.php'; update_option('WPLANG', 'tr_TR'); update_option('blog_public', 0);"
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php foreach (glob('/wordpress/wp-content/themes/cinar-yesilkoy/*.php') as $file) { token_get_all(file_get_contents($file), TOKEN_PARSE); }"
+    }
+  ]
+}

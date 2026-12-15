@@ -1,0 +1,76 @@
+"""Exercise the local WordPress prototype and optionally compare a static export."""
+import sys
+from pathlib import Path
+from shutil import which
+
+from playwright.sync_api import sync_playwright, expect
+
+output = Path("screenshots")
+output.mkdir(exist_ok=True)
+sections = ["baslangic", "proje", "galeri", "planlar", "konum", "iletisim"]
+urls = {"wordpress": "http://127.0.0.1:9401/"}
+if len(sys.argv) > 1:
+    urls["reference"] = sys.argv[1]
+
+
+def capture(page, name, width):
+    page.goto(urls[name])
+    page.evaluate("""async () => {
+        await document.fonts.ready;
+        await Promise.all([...document.querySelectorAll('main img')].map(img => {
+            img.loading = 'eager';
+            return img.decode();
+        }));
+    }""")
+    assert page.locator("main section").evaluate_all("els => els.map(e => e.id)") == sections
+    page.screenshot(path=output / f"{name}-{width}.png", full_page=True)
+    return page.locator("main section, footer").evaluate_all(
+        "els => els.map(e => [e.id, e.offsetWidth, e.offsetHeight])"
+    )
+
+
+def exercise(page, width):
+    menu = page.locator(".menu-toggle")
+    if width <= 736:
+        menu.click()
+        expect(page.locator("#menu")).to_be_visible()
+        page.keyboard.press("Escape")
+        expect(menu).to_be_focused()
+        menu.click()
+    page.locator('#menu a[href$="#galeri"]').click()
+    assert page.url.endswith("#galeri")
+    for category in ["landscape", "facade", "all"]:
+        page.locator(f'[data-filter="{category}"]').click()
+        expect(page.locator("[data-category]:visible")).to_have_count(2 if category == "all" else 1)
+    page.locator(".gallery-grid a").first.click()
+    expect(page.locator("#photo")).to_be_visible()
+    page.keyboard.press("Escape")
+    expect(page.locator("#photo")).to_be_hidden()
+    page.locator("summary").click()
+    expect(page.locator(".plan")).to_be_visible()
+    assert page.evaluate("document.documentElement.scrollWidth") == width
+    expect(page.locator(".enquiry button")).to_be_disabled()
+    assert page.locator("#konum a").get_attribute("href").startswith("https://www.google.com/maps/")
+    page.locator("footer a").last.click()
+    assert page.url.endswith("#baslangic")
+
+
+with sync_playwright() as playwright:
+    browser = playwright.chromium.launch(executable_path=which("chromium"))
+    for width, height in [(1440, 900), (768, 1024), (390, 844), (320, 568)]:
+        page = browser.new_page(viewport=dict(width=width, height=height), reduced_motion="reduce")
+        page.set_default_timeout(4000)
+        errors = []
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        sizes = capture(page, "wordpress", width)
+        print(width, sizes, flush=True)
+        assert sizes[0][2] == height
+        expect(page.locator(".hero-media")).to_have_css("background-size", "cover")
+        assert page.evaluate("performance.getEntriesByType('resource').some(r => r.name.endsWith('concept.webp') && r.decodedBodySize > 0)")
+        exercise(page, width)
+        if "reference" in urls:
+            original = capture(page, "reference", width)
+            assert original[1:] == sizes[1:], original
+        assert not errors, errors
+        page.close()
+    browser.close()
