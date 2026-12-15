@@ -7,8 +7,7 @@
           <h1 id="hero-title"><?php esc_html_e( 'Yeşilköy’de', 'cinar-yesilkoy' ); ?><br><em><?php esc_html_e( 'Çınar.', 'cinar-yesilkoy' ); ?></em></h1>
           <a class="button button-light" href="#proje"><?php esc_html_e( 'Projeyi keşfedin ', 'cinar-yesilkoy' ); ?><span aria-hidden="true">↓</span></a>
         </div>
-        <figure class="hero-media">
-          <img src="<?php echo esc_url( get_theme_file_uri( 'assets/concept.webp' ) ); ?>" width="1672" height="941" fetchpriority="high" alt="<?php esc_attr_e( 'Ağaçlarla çevrili, taş cepheli bir konut binasının temsili görseli', 'cinar-yesilkoy' ); ?>">
+        <figure class="hero-media" aria-label="<?php esc_attr_e( 'Ağaçlarla çevrili, taş cepheli bir konut binasının temsili görseli', 'cinar-yesilkoy' ); ?>">
           <figcaption><?php esc_html_e( 'Temsili görsel', 'cinar-yesilkoy' ); ?></figcaption>
         </figure>
       </div>
