@@ -1,0 +1,42 @@
+# Çınar 107
+
+Reproduce the Turkish [original export](https://drive.google.com/drive/folders/15i3HZDx5KOHDACEs7frttCbzChfJBMQK) in the standalone Çınar Yeşilköy theme. The requested full-viewport background replaces the original split hero. Keep the original visible name and content. The [preview](https://cinar-preview.peraproperty.com) runs WordPress separately from this repository.
+
+## Design audit
+
+Compared main at 291d12b and the preview markup with index.html, styles.css, site.js and assets in the export. All three WebPs match byte for byte. The other remote branches contain deployment tooling, expanded content or a selector absent from the export. Keep the original sequence.
+
+| Area | Reference and review result |
+| --- | --- |
+| Header | Sticky deep green, two-line wordmark, four anchors and contact link. Restored solid fill in place of the theme's animated gradient, which stayed translucent under reduced motion. The mobile menu opens over the hero to keep its height stable. |
+| Hero | Original 5 to 8 column split stacks below 46rem. The theme had an absolute image and enlarged heading. Use concept.webp as a preloaded cover background with a contrast overlay, original heading scale and caption. Keep the text low on phones. |
+| Project | Cream split section, heading left, paragraph and plan link right. Matches with fallback copy. A static front page can override the paragraph. |
+| Gallery | Sand panel, three filters and two 4 to 3 cropped photos with captions. Single column on phones. Retain the native image dialog. |
+| Plans | Cream split section with bordered disclosure and sample four-room grid. No inventory selector in the original. |
+| Location | Sage split panel with neighbourhood and map button. The link targets Yeşilköy. |
+| Enquiry | Cream split layout with status text and disabled bordered fieldset. Keep the cinar_enquiry_form action for future delivery. |
+| Footer | Deep green wordmark and return link. |
+
+The five sections after the hero and footer matched source widths and heights in Chromium at all tested sizes. They retain Georgia with serif fallbacks, system sans body text, 3.75rem to 9rem section padding and the 46rem stacking breakpoint. A symbol font fallback fixes missing diagonal arrows. Small raster and alignment differences remain, especially from fractional vertical offsets at 320px. Smooth anchor scrolling respects reduced motion. WordPress manages page title, language and indexing. The remote site's cookie UI is outside the theme.
+
+## Local review
+
+Use Node 24, Python 3, Chromium and Python Playwright. From the repository root run the following in separate terminals after installing dependencies.
+
+```sh
+npm install --no-save --package-lock=false @wp-playground/cli@3.1.68 @wp-playground/wordpress-builds@0.9.19
+python3 -m pip install playwright
+tests/serve.sh
+```
+
+The disposable WordPress 6.5 and PHP 8.3 fixture mounts the theme, parses its PHP templates and disables indexing. For preinstalled modules set MODULES to the absolute node_modules path. Keep this fixture local. Visit http://127.0.0.1:9401/ while it runs.
+
+```sh
+node --check wp-content/themes/cinar-yesilkoy/assets/site.js
+python3 tests/check.py
+git diff --check
+```
+
+For comparison serve the downloaded original directory with `python3 -m http.server 9497 --bind 127.0.0.1` and run `python3 tests/check.py http://127.0.0.1:9497/`. Full PNGs go to screenshots/. Review pairs show the original on the left and local WordPress on the right.
+
+[1440 × 900](docs/review/1440.jpg) · [768 × 1024](docs/review/768.jpg) · [390 × 844](docs/review/390.jpg) · [320 × 568](docs/review/320.jpg)

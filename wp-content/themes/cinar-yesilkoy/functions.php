@@ -20,3 +20,16 @@ function cinar_theme_assets() {
 	wp_enqueue_script( 'cinar-yesilkoy', get_theme_file_uri( 'assets/site.js' ), array(), $version, true );
 }
 add_action( 'wp_enqueue_scripts', 'cinar_theme_assets' );
+
+function cinar_preload_hero( $resources ) {
+	if ( is_front_page() ) {
+		$resources[] = array(
+			'href'          => get_theme_file_uri( 'assets/concept.webp' ),
+			'as'            => 'image',
+			'fetchpriority' => 'high',
+		);
+	}
+
+	return $resources;
+}
+add_filter( 'wp_preload_resources', 'cinar_preload_hero' );
