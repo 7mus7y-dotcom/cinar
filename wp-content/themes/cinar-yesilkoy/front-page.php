@@ -7,52 +7,61 @@
           <h1 id="hero-title"><?php esc_html_e( 'Yeşilköy’de', 'cinar-yesilkoy' ); ?><br><em><?php esc_html_e( 'Çınar.', 'cinar-yesilkoy' ); ?></em></h1>
           <a class="button button-light" href="#proje"><?php esc_html_e( 'Projeyi keşfedin ', 'cinar-yesilkoy' ); ?><span aria-hidden="true">↓</span></a>
         </div>
-        <figure class="hero-media" aria-label="<?php esc_attr_e( 'Ağaçlarla çevrili, taş cepheli bir konut binasının temsili görseli', 'cinar-yesilkoy' ); ?>">
+        <figure class="hero-media" style="background-image:url('<?php echo esc_url( cinar_picture( 'hero', 'concept' ) ); ?>')" aria-label="<?php esc_attr_e( 'Çınar · Temsili görsel', 'cinar-yesilkoy' ); ?>">
           <figcaption><?php esc_html_e( 'Temsili görsel', 'cinar-yesilkoy' ); ?></figcaption>
         </figure>
       </div>
     </section>
 
     <section class="shell project-overview section" id="proje" aria-labelledby="project-title">
-      <h2 id="project-title"><?php esc_html_e( 'Çınar projesi', 'cinar-yesilkoy' ); ?></h2>
+      <p class="eyebrow"><?php esc_html_e( 'Çınar projesi', 'cinar-yesilkoy' ); ?></p>
+      <h2 id="project-title"><?php esc_html_e( 'Yeşilköy’de, kıyı ile mahalle arasında', 'cinar-yesilkoy' ); ?></h2>
       <div>
         <?php if ( is_page() && have_posts() && get_the_content() ) : ?>
           <?php while ( have_posts() ) : the_post(); ?>
             <div class="project-content"><?php the_content(); ?></div>
           <?php endwhile; ?>
         <?php else : ?>
-          <p><?php esc_html_e( 'Çınar, İstanbul’un Yeşilköy semtinde bir konut projesi. Projeyi inceleyin, Yeşilköy’ü haritada keşfedin ve satış bilgileri için iletişim bölümüne göz atın.', 'cinar-yesilkoy' ); ?></p>
+          <p><?php esc_html_e( 'Çınar, İstanbul’un Yeşilköy semtinde bir konut projesi. Hikâyesi, Marmara kıyısından ağaçların gölgelediği sokaklara uzanan bir yürüyüşle başlıyor.', 'cinar-yesilkoy' ); ?></p>
         <?php endif; ?>
         <a class="text-link" href="#planlar"><?php esc_html_e( 'Daire planları ', 'cinar-yesilkoy' ); ?><span aria-hidden="true">↗</span></a>
       </div>
     </section>
 
-    <section class="gallery section" id="galeri" aria-labelledby="gallery-title">
-      <div class="shell">
-        <h2 id="gallery-title"><?php esc_html_e( 'Galeri', 'cinar-yesilkoy' ); ?></h2>
-        <div class="filters" aria-label="<?php esc_attr_e( 'Galeri filtresi', 'cinar-yesilkoy' ); ?>" hidden>
-          <button type="button" data-filter="all" aria-pressed="true"><?php esc_html_e( 'Tümü', 'cinar-yesilkoy' ); ?></button>
-          <button type="button" data-filter="facade" aria-pressed="false"><?php esc_html_e( 'Cephe', 'cinar-yesilkoy' ); ?></button>
-          <button type="button" data-filter="landscape" aria-pressed="false"><?php esc_html_e( 'Peyzaj', 'cinar-yesilkoy' ); ?></button>
-        </div>
-        <div class="gallery-grid">
-          <figure data-category="facade">
-            <a href="<?php echo esc_url( get_theme_file_uri( 'assets/facade.webp' ) ); ?>"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/facade.webp' ) ); ?>" width="900" height="680" loading="lazy" alt="<?php esc_attr_e( 'Taş cephe ve balkon detayı', 'cinar-yesilkoy' ); ?>"></a>
-            <figcaption><?php esc_html_e( 'Cephe · Temsili görsel', 'cinar-yesilkoy' ); ?></figcaption>
-          </figure>
-          <figure data-category="landscape">
-            <a href="<?php echo esc_url( get_theme_file_uri( 'assets/landscape.webp' ) ); ?>"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/landscape.webp' ) ); ?>" width="900" height="680" loading="lazy" alt="<?php esc_attr_e( 'Konut çevresindeki ağaçlar ve bahçe', 'cinar-yesilkoy' ); ?>"></a>
-            <figcaption><?php esc_html_e( 'Peyzaj · Temsili görsel', 'cinar-yesilkoy' ); ?></figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
+    <?php
+    get_template_part( 'template-parts/story', null, array( 'slot' => 'heritage' ) );
+    get_template_part( 'template-parts/story', null, array( 'slot' => 'detail' ) );
+    get_template_part( 'template-parts/residences' );
+    get_template_part( 'template-parts/gallery' );
+    get_template_part( 'template-parts/apartment-selector' );
+    get_template_part( 'template-parts/life' );
+    ?>
 
-    <?php get_template_part( 'template-parts/apartment-selector' ); ?>
+  <section class="shell split section" id="yesilkoy" aria-labelledby="neighbourhood-title">
+    <div>
+      <figure class="coast"><img src="<?php echo esc_url( cinar_picture( 'coast', 'landscape' ) ); ?>" alt="" loading="lazy"><figcaption><?php esc_html_e( 'Temsili görsel', 'cinar-yesilkoy' ); ?></figcaption></figure>
+    </div>
+    <div>
+    <h2 id="neighbourhood-title"><?php esc_html_e( 'Yeşilköy’de yaşam', 'cinar-yesilkoy' ); ?></h2>
+      <details open>
+        <summary><?php esc_html_e( 'Sahil', 'cinar-yesilkoy' ); ?></summary>
+        <p><?php esc_html_e( 'Marmara kıyısında yürüyüş yapmak veya deniz kenarında vakit geçirmek için Yeşilköy sahilini keşfedin.', 'cinar-yesilkoy' ); ?></p>
+      </details>
+      <details>
+        <summary><?php esc_html_e( 'Mahalle ve ulaşım', 'cinar-yesilkoy' ); ?></summary>
+        <p><?php esc_html_e( 'Yeşilköy’ün sokaklarını ve Marmaray bağlantısını çevre haritasında inceleyin.', 'cinar-yesilkoy' ); ?></p>
+        <a class="text-link" href="#konum"><?php esc_html_e( 'Yakın çevreyi görün', 'cinar-yesilkoy' ); ?></a>
+      </details>
+    </div>
+  </section>
 
     <section class="location section" id="konum" aria-labelledby="location-title">
     <div class="shell">
       <h2 id="location-title"><?php esc_html_e( 'Yeşilköy ve çevresi', 'cinar-yesilkoy' ); ?></h2>
+      <?php $address = get_theme_mod( 'cinar_address' ); ?>
+      <?php if ( $address ) : ?>
+        <p class="address"><a class="text-link" href="<?php echo esc_url( 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( $address ) ); ?>"><?php echo esc_html( $address ); ?> ↗</a></p>
+      <?php endif; ?>
       <ul class="location-track" tabindex="0" aria-label="<?php esc_attr_e( 'Yakın çevredeki yerler', 'cinar-yesilkoy' ); ?>">
         <?php
         $places = array(
@@ -74,30 +83,15 @@
     </div>
   </section>
 
-  <section class="shell split section" id="yesilkoy" aria-labelledby="neighbourhood-title">
-    <h2 id="neighbourhood-title"><?php esc_html_e( 'Yeşilköy’de yaşam', 'cinar-yesilkoy' ); ?></h2>
-    <div>
-      <details open>
-        <summary><?php esc_html_e( 'Sahil', 'cinar-yesilkoy' ); ?></summary>
-        <p><?php esc_html_e( 'Marmara kıyısında yürüyüş yapmak veya deniz kenarında vakit geçirmek için Yeşilköy sahilini keşfedin.', 'cinar-yesilkoy' ); ?></p>
-      </details>
-      <details>
-        <summary><?php esc_html_e( 'Mahalle ve ulaşım', 'cinar-yesilkoy' ); ?></summary>
-        <p><?php esc_html_e( 'Yeşilköy’ün sokaklarını ve Marmaray bağlantısını çevre haritasında inceleyin.', 'cinar-yesilkoy' ); ?></p>
-        <a class="text-link" href="#konum"><?php esc_html_e( 'Yakın çevreyi görün', 'cinar-yesilkoy' ); ?></a>
-      </details>
-    </div>
-  </section>
-
   <?php
   // Add the approved project MP4 URL as the cinar_project_video_url homepage custom field.
   $project_video = is_page() ? esc_url( get_post_meta( get_queried_object_id(), 'cinar_project_video_url', true ), array( 'https' ) ) : '';
   if ( $project_video ) :
     ?>
-    <section class="project-film section" aria-labelledby="film-title">
+    <section id="film" class="project-film section" aria-labelledby="film-title">
       <div class="shell">
         <h2 id="film-title"><?php esc_html_e( 'Proje filmi', 'cinar-yesilkoy' ); ?></h2>
-        <video controls playsinline preload="none" poster="<?php echo esc_url( get_theme_file_uri( 'assets/concept.webp' ) ); ?>">
+        <video controls playsinline preload="none" poster="<?php echo esc_url( cinar_picture( 'closing', 'concept' ) ); ?>">
           <source src="<?php echo $project_video; ?>" type="video/mp4">
         </video>
       </div>
@@ -106,6 +100,7 @@
 
   <section class="shell split section" id="iletisim" aria-labelledby="contact-title">
       <div>
+        <p class="eyebrow"><?php esc_html_e( 'İletişim', 'cinar-yesilkoy' ); ?></p>
         <h2 id="contact-title"><?php esc_html_e( 'Bilgi alın', 'cinar-yesilkoy' ); ?></h2>
         <?php if ( ! has_action( 'cinar_enquiry_form' ) ) : ?>
           <p><?php esc_html_e( 'Satış ekibi bağlantısı henüz etkin değil.', 'cinar-yesilkoy' ); ?></p>
@@ -126,8 +121,8 @@
       </form>
       <?php endif; ?>
     </section>
-    <section class="closing-banner" aria-labelledby="closing-title">
-    <img src="<?php echo esc_url( get_theme_file_uri( 'assets/concept.webp' ) ); ?>" width="1672" height="941" loading="lazy" alt="">
+    <section id="kapanis" class="closing-banner" aria-labelledby="closing-title">
+    <img src="<?php echo esc_url( cinar_picture( 'closing', 'concept' ) ); ?>" width="1672" height="941" loading="lazy" alt="">
     <div class="shell closing-copy">
       <h2 id="closing-title"><?php esc_html_e( 'Çınar hakkında bilgi alın', 'cinar-yesilkoy' ); ?></h2>
       <a class="button button-light" href="#iletisim"><?php esc_html_e( 'İletişim', 'cinar-yesilkoy' ); ?> <span aria-hidden="true">↗</span></a>

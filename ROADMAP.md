@@ -14,3 +14,10 @@
 - [ ] Confirm final branding, project imagery, plans, unit data and map address.
 - [ ] Integrate approved privacy text and enquiry destination. Test validation, spam protection and delivery with test data.
 - [ ] Verify staging translation, cookie UI, metadata and indexing settings before publication.
+
+## Expanded homepage
+- [x] Integrate the revised header, editorial sections, gallery, sample plans, neighbourhood, optional film, enquiry area and closing banner.
+- [x] Add media, address and footer settings and separate preview metadata from production.
+- [ ] Review the merged preview on actual phones and tablets, including consent controls.
+- [ ] Supply approved brand assets, project history, neighbourhood photography, address, developer details and real plans.
+- [ ] Verify production CRM delivery, language routing, consent, indexing and analytics before launch.

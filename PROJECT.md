@@ -40,3 +40,11 @@ git diff --check
 For comparison serve the downloaded original directory with `python3 -m http.server 9497 --bind 127.0.0.1` and run `python3 tests/check.py http://127.0.0.1:9497/`. Full PNGs go to screenshots/. Review pairs show the original on the left and local WordPress on the right.
 
 [1440 × 900](docs/review/1440.jpg) · [768 × 1024](docs/review/768.jpg) · [390 × 844](docs/review/390.jpg) · [320 × 568](docs/review/320.jpg)
+
+## Expanded homepage · 1.3.0
+
+The original comparison above documents the first prototype. The new homepage intentionally adds neighbourhood heritage, architectural detail, residences, a day in Yeşilköy, the plan selector and the closing banner. Keep the original export as a visual reference. Updated checks compare section order independently for each version.
+
+In Appearance → Customize → Çınar · Proje, choose media library images and enter the verified project address, developer and phone when available. The two additional gallery categories appear only with their own images. All concept imagery remains labelled. Replace the provisional leaf mark and review copy and captions before publication. The address opens a Google Maps search. There is no embedded map or tracking script.
+
+Use the static homepage editor for the introduction and the cinar_project_video_url custom field for an HTTPS MP4. The cinar_apartment_plans filter and cinar_enquiry_form action remain available. Keep test enquiries disabled until delivery is configured. The preview title and noindex filter apply only to cinar-preview.peraproperty.com. Set Turkish as the WordPress site language and review the consent plugin separately.
