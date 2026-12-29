@@ -1,6 +1,6 @@
 # Çınar Yeşilköy
 
-A standalone WordPress theme for the project website. The repository layout matches a WordPress installation. WordPress core and site configuration are supplied by the host.
+A WordPress theme and a dedicated bilingual homepage plugin for the project website. The repository layout matches a WordPress installation. WordPress core and site configuration are supplied by the host.
 
 ## Install
 
@@ -10,7 +10,9 @@ A standalone WordPress theme for the project website. The repository layout matc
 
 ## Translation and enquiry
 
-Theme strings use the `cinar-yesilkoy` text domain. The front page renders the selected page through the standard WordPress content filters. Verify the Pera translation plugin's language routing, navigation URL rewriting and template-string integration on staging.
+For preview, run `bash scripts/deploy-preview.sh` from the checkout. For manual installation, also copy `wp-content/mu-plugins/pera-multilingual-cinar.php` and the adjacent `cinar-ml` directory to the matching WordPress locations. The plugin loads automatically with this theme.
+
+Turkish is served at `/`. English uses `/en/` with pretty permalinks or `/?lang=en` on plain and index.php installations. Keep the two URLs separate in any page cache. Settings → Çınar · English edits the bundled English strings, custom amenity text, media labels and a plain-text version of the static page introduction. An empty translation falls back to the bundled translation or Turkish. Review English again after changing the Turkish source. The plugin only handles the homepage. Manage consent and any external forms separately.
 
 The enquiry form ships disabled. A future CRM or forms plugin can render its form by registering a callback for the `cinar_enquiry_form` action. The integration owns submission, validation, spam prevention, consent and CRM delivery.
 

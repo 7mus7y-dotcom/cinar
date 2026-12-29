@@ -239,3 +239,13 @@ function setupAmenities(root) {
 }
 
 document.querySelectorAll('.amenities').forEach(setupAmenities);
+
+// Carry the current section across language changes without forwarding form data.
+const languageLink = document.querySelector('.cinar-language');
+if (languageLink) {
+  const preserveSection = () => {
+    languageLink.hash = /^#[a-z0-9-]+$/i.test(location.hash) ? location.hash : '';
+  };
+  preserveSection();
+  window.addEventListener('hashchange', preserveSection);
+}

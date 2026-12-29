@@ -77,7 +77,7 @@
           ?>
           <li><a href="<?php echo esc_url( $map_url ); ?>">
             <span><?php echo esc_html( $place[1] ); ?></span>
-            <strong><?php echo esc_html( $place[0] ); ?></strong>
+            <strong><?php echo esc_html( apply_filters( 'cinar_dynamic_text', $place[0] ) ); ?></strong>
             <span><?php esc_html_e( 'Haritada görün', 'cinar-yesilkoy' ); ?> ↗</span>
           </a></li>
         <?php endforeach; ?>
