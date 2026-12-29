@@ -8,7 +8,7 @@ if ( ! $cards ) {
   <div class="amenities-intro">
     <p class="eyebrow"><?php esc_html_e( 'Çınar’da yaşam', 'cinar-yesilkoy' ); ?></p>
     <h2 id="amenities-title"><?php esc_html_e( 'Hizmetler ve olanaklar', 'cinar-yesilkoy' ); ?></h2>
-    <p><?php echo esc_html( cinar_amenity_intro() ); ?></p>
+    <p><?php echo esc_html( apply_filters( 'cinar_dynamic_text', cinar_amenity_intro() ) ); ?></p>
   </div>
   <ul class="amenities-track" id="amenities-track" tabindex="0" aria-labelledby="amenities-title">
     <?php foreach ( $cards as $key => $card ) :
@@ -23,8 +23,8 @@ if ( ! $cards ) {
             <span><?php esc_html_e( 'Temsili görsel', 'cinar-yesilkoy' ); ?></span>
           <?php endif; ?>
         </div>
-        <h3><?php echo esc_html( $card['title'] ); ?></h3>
-        <p><?php echo esc_html( $card['copy'] ); ?></p>
+        <h3><?php echo esc_html( apply_filters( 'cinar_dynamic_text', $card['title'] ) ); ?></h3>
+        <p><?php echo esc_html( apply_filters( 'cinar_dynamic_text', $card['copy'] ) ); ?></p>
       </li>
     <?php endforeach; ?>
   </ul>

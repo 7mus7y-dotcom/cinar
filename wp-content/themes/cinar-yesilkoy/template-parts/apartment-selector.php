@@ -28,16 +28,16 @@ $plans = apply_filters(
 	<?php foreach ( $plans as $plan ) : ?>
 		<?php $is_sample = empty( $plan['image'] ); ?>
 		<details class="apartment-choice" name="cinar-plans">
-			<summary><?php echo esc_html( $plan['title'] ); ?></summary>
+			<summary><?php echo esc_html( apply_filters( 'cinar_dynamic_text', $plan['title'] ) ); ?></summary>
 			<div class="apartment-layout">
 				<?php if ( $is_sample ) : ?>
 					<div class="plan" aria-label="<?php esc_attr_e( 'Temsili oda yerleşimi', 'cinar-yesilkoy' ); ?>">
 						<?php foreach ( $plan['rooms'] as $room ) : ?>
-							<span><?php echo esc_html( $room ); ?></span>
+							<span><?php echo esc_html( apply_filters( 'cinar_dynamic_text', $room ) ); ?></span>
 						<?php endforeach; ?>
 					</div>
 				<?php else : ?>
-					<img src="<?php echo esc_url( $plan['image'] ); ?>" alt="<?php echo esc_attr( $plan['title'] ); ?>" loading="lazy">
+					<img src="<?php echo esc_url( $plan['image'] ); ?>" alt="<?php echo esc_attr( apply_filters( 'cinar_dynamic_text', $plan['title'] ) ); ?>" loading="lazy">
 				<?php endif; ?>
 				<div>
 					<?php if ( $is_sample ) : ?>
@@ -46,7 +46,7 @@ $plans = apply_filters(
 					<h3><?php esc_html_e( 'Odalar', 'cinar-yesilkoy' ); ?></h3>
 					<ul>
 						<?php foreach ( $plan['rooms'] as $room ) : ?>
-							<li><?php echo esc_html( $room ); ?></li>
+							<li><?php echo esc_html( apply_filters( 'cinar_dynamic_text', $room ) ); ?></li>
 						<?php endforeach; ?>
 					</ul>
 					<a class="text-link" href="#iletisim"><?php esc_html_e( 'Bilgi alın', 'cinar-yesilkoy' ); ?> ↗</a>

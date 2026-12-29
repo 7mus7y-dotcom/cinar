@@ -76,3 +76,9 @@ The Olanaklar anchor follows apartment plans and precedes the Yeşilköy day sec
 The six example amenities are editorial suggestions pending the developer’s specification. Keep the qualification in the introduction until confirmed. Replace the labelled generated concepts with approved 4:5 photography or renders. The theme uses its own local WebP and no third-party carousel scripts.
 
 Horizontal scrolling works without JavaScript. With JavaScript, the gallery advances every four seconds while visible, pauses on hover, and stops after direct interaction. Reduced motion disables initial autoplay. Test manual controls with the preview cookie control and WhatsApp button visible.
+
+## Turkish and English
+
+The Çınar adaptation of Pera Multilingual lives in wp-content/mu-plugins. Its loader runs automatically with the Çınar theme. Keep source strings in Turkish under the cinar-yesilkoy domain and maintain cinar-ml/en.json with each copy change. Do not import property listing, provider or queue dependencies. The English editor stores overrides in the local WordPress database. The switcher keeps section anchors.
+
+With the local WordPress fixture running, run `python3 tests/languages.py` alongside the Turkish comparison checks. Verify the two languages on preview after deployment, including cache behaviour and separately managed cookie UI.

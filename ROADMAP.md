@@ -31,3 +31,8 @@
 - [x] Add the responsive Olanaklar gallery and individual WordPress text and image controls.
 - [ ] Confirm the service list, any optional charges and facility availability with the developer before publication.
 - [ ] Replace sample imagery and verify navigation and fixed controls on the deployed site.
+
+## Bilingual homepage
+- [x] Port Pera homepage routing, translate Turkish theme strings into English and add a WordPress translation editor.
+- [x] Check language switching, section anchors, language metadata, WhatsApp and responsive navigation locally.
+- [ ] Verify both language URLs and cache separation after preview deployment. Review any custom content and consent translations.

@@ -1,7 +1,7 @@
 /*
 Theme Name: Çınar Yeşilköy
 Description: Custom residential project website for Çınar Yeşilköy.
-Version: 1.5.0
+Version: 1.6.0
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: cinar-yesilkoy
@@ -475,4 +475,23 @@ body:has(.cinar-wa) footer { padding-bottom: 4rem; }
 @media (max-width: 78rem) {
   .amenities-actions { padding-right: 3.25rem; }
   .amenities-line { margin-inline: 0; }
+}
+
+/* The single language link always names the other language. */
+.cinar-language { display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; font-size: .84rem; letter-spacing: .1em; text-decoration: none; }
+.cinar-language:hover { text-decoration: underline; text-underline-offset: .35em; }
+.header-inner:has(.cinar-language) .header-contact { margin-left: -.6rem; }
+@media (min-width: 60.01rem) and (max-width: 75rem) {
+  .header-inner:has(.cinar-language) nav { gap: .75rem; }
+  .header-inner:has(.cinar-language) nav a { font-size: .8rem; }
+  .header-inner:has(.cinar-language) { width: 96%; gap: .45rem; }
+}
+@media (max-width: 30rem) {
+  .header-inner:has(.cinar-language) { width: 94%; gap: .1rem; }
+  .header-inner:has(.cinar-language) .header-contact { margin: 0; }
+  .header-inner:has(.cinar-language) .menu-toggle { padding-inline: .2rem; }
+}
+@media (max-width: 23rem) {
+  .header-inner:has(.cinar-language) .menu-toggle::before { display: none; }
+  .header-inner:has(.cinar-language) .header-contact span { display: none; }
 }

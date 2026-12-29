@@ -29,7 +29,7 @@ foreach ( $categories as $key => $label ) {
         $alt = get_post_meta( absint( get_theme_mod( 'cinar_' . $key ) ), '_wp_attachment_image_alt', true );
         ?>
         <figure data-category="<?php echo esc_attr( $key ); ?>">
-          <a href="<?php echo esc_url( $url ); ?>"><img src="<?php echo esc_url( $url ); ?>" loading="lazy" alt="<?php echo esc_attr( $alt ?: $categories[ $key ] ); ?>"></a>
+          <a href="<?php echo esc_url( $url ); ?>"><img src="<?php echo esc_url( $url ); ?>" loading="lazy" alt="<?php echo esc_attr( apply_filters( 'cinar_dynamic_text', $alt ?: $categories[ $key ] ) ); ?>"></a>
           <figcaption><?php echo esc_html( $categories[ $key ] ); ?> · <?php esc_html_e( 'Temsili görsel', 'cinar-yesilkoy' ); ?></figcaption>
         </figure>
       <?php endforeach; ?>

@@ -28,7 +28,7 @@
             <?php if ( $photo ) : ?>
               <?php echo $photo; ?>
               <?php if ( wp_get_attachment_caption( $id ) ) : ?>
-                <figcaption><?php echo esc_html( wp_get_attachment_caption( $id ) ); ?></figcaption>
+                <figcaption><?php echo esc_html( apply_filters( 'cinar_dynamic_text', wp_get_attachment_caption( $id ) ) ); ?></figcaption>
               <?php endif; ?>
             <?php elseif ( 'today' === $key ) : ?>
               <img src="<?php echo esc_url( cinar_picture( 'hero', 'concept' ) ); ?>" alt="" loading="lazy">
