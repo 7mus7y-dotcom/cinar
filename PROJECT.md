@@ -48,3 +48,23 @@ The original comparison above documents the first prototype. The new homepage in
 In Appearance → Customize → Çınar · Proje, choose media library images and enter the verified project address, developer and phone when available. The two additional gallery categories appear only with their own images. All concept imagery remains labelled. Replace the provisional leaf mark and review copy and captions before publication. The address opens a Google Maps search. There is no embedded map or tracking script.
 
 Use the static homepage editor for the introduction and the cinar_project_video_url custom field for an HTTPS MP4. The cinar_apartment_plans filter and cinar_enquiry_form action remain available. Keep test enquiries disabled until delivery is configured. The preview title and noindex filter apply only to cinar-preview.peraproperty.com. Set Turkish as the WordPress site language and review the consent plugin separately.
+
+## Çınar’ın hikâyesi · 1.4.0
+
+The #miras section now tells the hotel story. Its seven stops use native horizontal scrolling, year buttons and arrow controls. The last slide leads into the architectural section. The six illustrated postcards are original interpretations, not historical documents.
+
+Use Appearance → Customize → Çınar · Tarihçe for each cleared image. Use Media Library alt text for a description and the caption for the date, archive and required credit. Removing an override restores the illustration or present-day concept. An old generic heritage image is never treated as a historical photograph.
+
+### Research and image leads
+
+- [İstanbul Ansiklopedisi](https://istanbulansiklopedisi.org/handle/rek/8714) records the wooden predecessor. Accounts differ on the construction start, so the timeline dates the opening instead.
+- [Art-Sanat 12, pp. 74–75](https://dergipark.org.tr/tr/download/article-file/773816#page=18) reproduces the entrance and pier views from the Çınar Hotel and Tuna Ultav archives, figures 7 and 8, and the 29 August 1958 Hayat opening feature, figure 9.
+- [SALT Research, AHTURAL00629.jpg](https://www.archives.saltresearch.org/handle/123456789/128458) includes a view of the hotel. [1968 postcard](https://fotokart.shop/urun/1968-istanbul-yesilkoy-cinar-oteli-kartpostal-138612/) is a further reference.
+- [Türkiye Turizm Ansiklopedisi](https://turkiyeturizmansiklopedisi.com/cinar-otel) records the original 125 rooms, the international meetings and film locations.
+- [Cumhuriyet, 15 May 1987, p. 6](https://egazete.cumhuriyet.com.tr/katalog/192/1987/5/15/6) covers expansion plans. The copy makes no claim about a completion date.
+- [Turizmin Sesi, July 2008](https://www.turizminsesi.com/haber/efsane-cinar-hotel,-50-yasinda-166.htm) covers the August 1958 opening and 50th anniversary interiors.
+- [Serbestiyet, September 2025](https://serbestiyet.com/featured/bilderberg-toplantilarindan-yesilcam-yildizlarina-istanbulun-ikonik-oteli-cinar-66-yillik-seruvenin-ardindan-yikildi-219659/) covers demolition and local recollections.
+
+The links are research references only. No third-party photographs are bundled or hotlinked. Confirm reproduction permission and attribution with the rights holder before publishing any archive material.
+
+The fixed button uses a direct wa.me link. Change or clear WhatsApp numarası in Çınar · Proje to override or hide it. This is separate from the footer phone. The visitor sends the message manually.

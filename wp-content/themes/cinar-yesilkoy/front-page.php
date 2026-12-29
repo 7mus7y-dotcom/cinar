@@ -22,15 +22,16 @@
             <div class="project-content"><?php the_content(); ?></div>
           <?php endwhile; ?>
         <?php else : ?>
-          <p><?php esc_html_e( 'Çınar, İstanbul’un Yeşilköy semtinde bir konut projesi. Hikâyesi, Marmara kıyısından ağaçların gölgelediği sokaklara uzanan bir yürüyüşle başlıyor.', 'cinar-yesilkoy' ); ?></p>
+          <p><?php esc_html_e( 'Çınar, İstanbul’un Yeşilköy semtinde bir konut projesi. Bu kıyının hikâyesinde, yıllarca misafirlerini ağırlayan Çınar Oteli’nin ayrı bir yeri var.', 'cinar-yesilkoy' ); ?></p>
         <?php endif; ?>
+        <a class="text-link" href="#miras"><?php esc_html_e( 'Çınar’ın hikâyesi', 'cinar-yesilkoy' ); ?> ↓</a>
         <a class="text-link" href="#planlar"><?php esc_html_e( 'Daire planları ', 'cinar-yesilkoy' ); ?><span aria-hidden="true">↗</span></a>
       </div>
     </section>
 
     <?php
-    get_template_part( 'template-parts/story', null, array( 'slot' => 'heritage' ) );
-    get_template_part( 'template-parts/story', null, array( 'slot' => 'detail' ) );
+    get_template_part( 'template-parts/history' );
+    get_template_part( 'template-parts/story' );
     get_template_part( 'template-parts/residences' );
     get_template_part( 'template-parts/gallery' );
     get_template_part( 'template-parts/apartment-selector' );

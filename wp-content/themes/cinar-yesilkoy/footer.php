@@ -27,6 +27,18 @@
       <button type="button" data-step="1" aria-label="<?php esc_attr_e( 'Sonraki görsel', 'cinar-yesilkoy' ); ?>">→</button>
     </div>
   </dialog>
+  <?php
+  $whatsapp = cinar_whatsapp_number( get_theme_mod( 'cinar_whatsapp', cinar_whatsapp_default() ) );
+  if ( $whatsapp ) :
+    $message = __( 'Merhaba, Çınar Yeşilköy projesi hakkında bilgi almak istiyorum.', 'cinar-yesilkoy' );
+    ?>
+    <a class="cinar-wa" href="<?php echo esc_url( 'https://wa.me/' . $whatsapp . '?text=' . rawurlencode( $message ) ); ?>" aria-label="<?php esc_attr_e( 'WhatsApp üzerinden bilgi alın', 'cinar-yesilkoy' ); ?>" target="_blank" rel="noopener noreferrer">
+      <svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor">
+        <path fill="none" stroke="currentColor" stroke-width="2" d="M5.3 22.8A12.7 12.7 0 1 1 10 27.2L3.5 29Z"/>
+        <path d="M10 8.8q1.4-.6 2 .5l1.6 3.6q.2.6-.4 1.2L12 15.4q1.9 3.5 5.7 4.8l1.6-2q.4-.5 1.2-.2l3.1 1.5q.8.3.5 1.4c-.4 2.1-2.6 3.5-5.1 2.9C13 22.4 8.6 17 8 13.5q-.4-2.9 2-4.7Z"/>
+      </svg>
+    </a>
+  <?php endif; ?>
   <?php wp_footer(); ?>
 </body>
 </html>

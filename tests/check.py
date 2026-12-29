@@ -1,5 +1,6 @@
 """Exercise the local WordPress prototype and optionally compare a static export."""
 import sys
+from urllib.parse import urlparse, parse_qs
 from pathlib import Path
 from shutil import which
 
@@ -31,6 +32,28 @@ def capture(page, name, width):
 
 
 def exercise(page, width):
+    track = page.locator(".history-track")
+    current = page.locator(".history-years [aria-current]")
+    expect(current).to_have_text("1958")
+    expect(page.locator(".history-track article")).to_have_count(7)
+    page.locator("#miras").screenshot(path=output / f"history-{width}.png")
+    page.locator('[data-move="1"]').click()
+    expect(current).to_have_text("1959")
+    page.locator('[aria-controls="era-1987"]').click()
+    expect(current).to_have_text("1987")
+    track.press("End")
+    expect(current).to_have_text("Bugün")
+    track.press("ArrowRight")
+    expect(current).to_have_text("1958")
+    page.locator('[data-move="-1"]').click()
+    expect(current).to_have_text("Bugün")
+    track.press("Home")
+    expect(current).to_have_text("1958")
+    whatsapp = page.locator(".cinar-wa")
+    expect(whatsapp).to_have_css("position", "fixed")
+    link = urlparse(whatsapp.get_attribute("href"))
+    assert link.hostname == "wa.me" and link.path[1:].isdigit()
+    assert "Çınar Yeşilköy" in parse_qs(link.query)["text"][0]
     menu = page.locator(".menu-toggle")
     if width <= 960:
         menu.click()
