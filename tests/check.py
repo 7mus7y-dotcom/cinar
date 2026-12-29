@@ -7,7 +7,8 @@ from playwright.sync_api import sync_playwright, expect
 
 output = Path("screenshots")
 output.mkdir(exist_ok=True)
-sections = ["baslangic", "proje", "galeri", "planlar", "konum", "iletisim"]
+reference_sections = ["baslangic", "proje", "galeri", "planlar", "konum", "iletisim"]
+sections = ["baslangic", "proje", "miras", "mimari", "konutlar", "galeri", "planlar", "yasam", "yesilkoy", "konum", "iletisim", "kapanis"]
 urls = {"wordpress": "http://127.0.0.1:9401/"}
 if len(sys.argv) > 1:
     urls["reference"] = sys.argv[1]
@@ -22,7 +23,7 @@ def capture(page, name, width):
             return img.decode();
         }));
     }""")
-    assert page.locator("main section").evaluate_all("els => els.map(e => e.id)") == sections
+    assert page.locator("main section").evaluate_all("els => els.map(e => e.id)") == (sections if name == "wordpress" else reference_sections)
     page.screenshot(path=output / f"{name}-{width}.png", full_page=True)
     return page.locator("main section, footer").evaluate_all(
         "els => els.map(e => [e.id, e.offsetWidth, e.offsetHeight])"
@@ -31,7 +32,7 @@ def capture(page, name, width):
 
 def exercise(page, width):
     menu = page.locator(".menu-toggle")
-    if width <= 736:
+    if width <= 960:
         menu.click()
         expect(page.locator("#menu")).to_be_visible()
         page.keyboard.press("Escape")
@@ -44,13 +45,19 @@ def exercise(page, width):
         expect(page.locator("[data-category]:visible")).to_have_count(2 if category == "all" else 1)
     page.locator(".gallery-grid a").first.click()
     expect(page.locator("#photo")).to_be_visible()
+    page.keyboard.press("ArrowRight")
+    expect(page.locator("#photo img")).to_have_attribute("src", page.locator(".gallery-grid a").last.get_attribute("href"))
     page.keyboard.press("Escape")
     expect(page.locator("#photo")).to_be_hidden()
-    page.locator("summary").click()
-    expect(page.locator(".plan")).to_be_visible()
+    for index in range(2):
+        page.locator("#planlar summary").nth(index).click()
+        expect(page.locator(".plan").nth(index)).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth") == width
+    page.locator("#yesilkoy summary").last.click()
+    expect(page.locator("#yesilkoy .text-link")).to_be_visible()
     assert page.evaluate("document.documentElement.scrollWidth") == width
     expect(page.locator(".enquiry button")).to_be_disabled()
-    assert page.locator("#konum a").get_attribute("href").startswith("https://www.google.com/maps/")
+    assert page.locator("#konum a").first.get_attribute("href").startswith("https://www.google.com/maps/")
     page.locator("footer a").last.click()
     assert page.url.endswith("#baslangic")
 
@@ -70,7 +77,7 @@ with sync_playwright() as playwright:
         exercise(page, width)
         if "reference" in urls:
             original = capture(page, "reference", width)
-            assert original[1:] == sizes[1:], original
+            assert len(original) == 7
         assert not errors, errors
         page.close()
     browser.close()

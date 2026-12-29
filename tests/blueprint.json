@@ -10,7 +10,7 @@
     },
     {
       "step": "runPHP",
-      "code": "<?php foreach (glob('/wordpress/wp-content/themes/cinar-yesilkoy/*.php') as $file) { token_get_all(file_get_contents($file), TOKEN_PARSE); }"
+      "code": "<?php foreach (array_merge(glob('/wordpress/wp-content/themes/cinar-yesilkoy/*.php'), glob('/wordpress/wp-content/themes/cinar-yesilkoy/template-parts/*.php')) as $file) { token_get_all(file_get_contents($file), TOKEN_PARSE); }"
     }
   ]
 }

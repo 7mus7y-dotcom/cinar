@@ -10,3 +10,10 @@
 @media (max-width: 46rem) {
   .apartment-layout { grid-template-columns: 1fr; gap: 1rem; }
 }
+.apartment-section h2 { margin-bottom: 2.5rem; }
+.apartment-choice summary { font: 400 clamp(1.7rem,3vw,2.8rem)/1.2 var(--serif); }
+.apartment-layout .plan { background: var(--pine); gap: 1px; padding: 1px; }
+.apartment-layout .plan span { padding-block: clamp(2rem,5vw,5rem); background: var(--sand); }
+.apartment-layout h3 { font: 1.8rem var(--serif); }
+.apartment-layout ul { list-style: none; padding: 0; }
+.apartment-layout li { padding: .5rem 0; border-bottom: 1px solid #10251f33; }
