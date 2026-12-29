@@ -45,6 +45,7 @@ function cinar_picture( $slot, $fallback = '' ) {
 }
 
 require_once get_theme_file_path( 'inc/history.php' );
+require_once get_theme_file_path( 'inc/amenities.php' );
 
 function cinar_whatsapp_default() {
 	return '905452054356';

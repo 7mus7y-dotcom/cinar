@@ -26,3 +26,8 @@
 - [x] Replace the generic heritage text, add dated sources and individual photo controls, and add a configurable WhatsApp link.
 - [ ] Confirm rights and credits for each archive photograph and replace illustrations where available.
 - [ ] Check preview with the real cookie banner, mobile WhatsApp app and final media after deployment.
+
+## Services and facilities
+- [x] Add the responsive Olanaklar gallery and individual WordPress text and image controls.
+- [ ] Confirm the service list, any optional charges and facility availability with the developer before publication.
+- [ ] Replace sample imagery and verify navigation and fixed controls on the deployed site.
