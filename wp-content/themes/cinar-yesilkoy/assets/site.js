@@ -100,3 +100,52 @@ function updateHeader() {
 }
 updateHeader();
 window.addEventListener('scroll', updateHeader, { passive: true });
+
+function setupHistory(root) {
+  const track = root.querySelector('.history-track');
+  const slides = [...track.children];
+  const rail = root.querySelector('.history-years');
+  const years = [...rail.children];
+  const controls = root.querySelector('.history-controls');
+  const counter = controls.querySelector('span');
+  let active = -1;
+  function sync() {
+    const index = Math.round(track.scrollLeft / track.clientWidth);
+    if (!slides[index] || index === active) return;
+    active = index;
+    years.forEach((button, i) => {
+      if (i === index) button.setAttribute('aria-current', 'step');
+      else button.removeAttribute('aria-current');
+    });
+    counter.textContent = (index + 1) + ' / ' + slides.length;
+    const year = years[index];
+    rail.scrollLeft = year.offsetLeft - (rail.clientWidth - year.offsetWidth) / 2;
+  }
+  function go(index) {
+    const next = (index + slides.length) % slides.length;
+    track.scrollTo({ left: next * track.clientWidth });
+  }
+  controls.hidden = rail.hidden = false;
+  years.forEach((button, index) => button.addEventListener('click', () => go(index)));
+  controls.querySelectorAll('button').forEach(button => {
+    button.addEventListener('click', () => go(active + Number(button.dataset.move)));
+  });
+  root.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const positions = { ArrowRight: active + 1, ArrowLeft: active - 1, Home: 0, End: slides.length - 1 };
+    if (!Object.hasOwn(positions, event.key)) return;
+    event.preventDefault();
+    const next = (positions[event.key] + slides.length) % slides.length;
+    if (rail.contains(event.target)) years[next].focus({ preventScroll: true });
+    else if (event.target.closest('article')) track.focus({ preventScroll: true });
+    go(next);
+  });
+  track.addEventListener('scroll', sync, { passive: true });
+  track.addEventListener('focusin', event => {
+    const slide = event.target.closest('article');
+    if (slide) go(slides.indexOf(slide));
+  });
+  sync();
+}
+
+document.querySelectorAll('.chronicle').forEach(setupHistory);

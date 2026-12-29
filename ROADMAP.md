@@ -21,3 +21,8 @@
 - [ ] Review the merged preview on actual phones and tablets, including consent controls.
 - [ ] Supply approved brand assets, project history, neighbourhood photography, address, developer details and real plans.
 - [ ] Verify production CRM delivery, language routing, consent, indexing and analytics before launch.
+
+## Hotel timeline and WhatsApp
+- [x] Replace the generic heritage text, add dated sources and individual photo controls, and add a configurable WhatsApp link.
+- [ ] Confirm rights and credits for each archive photograph and replace illustrations where available.
+- [ ] Check preview with the real cookie banner, mobile WhatsApp app and final media after deployment.

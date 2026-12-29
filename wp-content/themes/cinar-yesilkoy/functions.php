@@ -44,11 +44,21 @@ function cinar_picture( $slot, $fallback = '' ) {
 	return $url ?: ( $fallback ? get_theme_file_uri( 'assets/' . $fallback . '.webp' ) : '' );
 }
 
+require_once get_theme_file_path( 'inc/history.php' );
+
+function cinar_whatsapp_default() {
+	return '905452054356';
+}
+
+function cinar_whatsapp_number( $value ) {
+	$number = preg_replace( '/[\s().-]+/', '', (string) $value );
+	return preg_match( '/^\+?([1-9][0-9]{7,14})$/D', $number, $matches ) ? $matches[1] : '';
+}
+
 function cinar_customizer( $manager ) {
 	$manager->add_section( 'cinar_media', array( 'title' => __( 'Çınar · Proje', 'cinar-yesilkoy' ) ) );
 	$slots = array(
 		'hero'       => __( 'Ana görsel', 'cinar-yesilkoy' ),
-		'heritage'   => __( 'Çınar ve semt', 'cinar-yesilkoy' ),
 		'detail'     => __( 'Mimari detay', 'cinar-yesilkoy' ),
 		'facade'     => __( 'Galeri · Cephe', 'cinar-yesilkoy' ),
 		'landscape'  => __( 'Galeri · Peyzaj', 'cinar-yesilkoy' ),
@@ -64,6 +74,23 @@ function cinar_customizer( $manager ) {
 			'label' => $label, 'section' => 'cinar_media', 'mime_type' => 'image',
 		) ) );
 	}
+	$manager->add_section( 'cinar_archive', array(
+		'title' => __( 'Çınar · Tarihçe', 'cinar-yesilkoy' ),
+		'description' => __( 'Yalnızca yayın izni alınmış fotoğrafları seçin. Fotoğrafın kaynağını medya açıklamasına, görsel tarifini alternatif metne yazın.', 'cinar-yesilkoy' ),
+	) );
+	foreach ( cinar_history() as $year => $item ) {
+		$key = 'cinar_archive_' . $year;
+		$manager->add_setting( $key, array( 'sanitize_callback' => 'absint' ) );
+		$manager->add_control( new WP_Customize_Media_Control( $manager, $key, array(
+			'label' => $item[0] . ' · ' . $item[1], 'section' => 'cinar_archive', 'mime_type' => 'image',
+		) ) );
+	}
+	$manager->add_setting( 'cinar_whatsapp', array( 'default' => cinar_whatsapp_default(), 'sanitize_callback' => 'cinar_whatsapp_number' ) );
+	$manager->add_control( 'cinar_whatsapp', array(
+		'label' => __( 'WhatsApp numarası', 'cinar-yesilkoy' ),
+		'description' => __( 'Ülke koduyla girin. Boşsa düğme gizlenir.', 'cinar-yesilkoy' ),
+		'section' => 'cinar_media',
+	) );
 	$fields = array(
 		'address' => __( 'Onaylı proje adresi', 'cinar-yesilkoy' ),
 		'phone'   => __( 'İletişim telefonu', 'cinar-yesilkoy' ),
