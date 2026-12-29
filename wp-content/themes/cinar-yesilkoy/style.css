@@ -1,7 +1,7 @@
 /*
 Theme Name: Çınar Yeşilköy
 Description: Custom residential project website for Çınar Yeşilköy.
-Version: 1.4.0
+Version: 1.5.0
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: cinar-yesilkoy
@@ -420,4 +420,59 @@ body:has(.cinar-wa) footer { padding-bottom: 4rem; }
 @media (max-width: 30rem) {
   .cinar-wa { width: 48px; height: 48px; }
   .cinar-wa svg { width: 28px; height: 28px; }
+}
+
+/* Residence services and shared spaces */
+@media (min-width: 60.01rem) and (max-width: 76rem) {
+  .header-inner nav { gap: 1rem; }
+}
+.amenities { --gap: clamp(.9rem, 1.45vw, 1.5rem); }
+.amenities-intro { margin: 0 auto clamp(2rem, 4vw, 4rem); max-width: 56rem; text-align: center; }
+.amenities-intro .eyebrow::before { display: none; }
+.amenities-intro h2 { margin-bottom: 1.2rem; }
+.amenities-intro p:last-child { max-width: 70ch; margin-inline: auto; text-wrap: pretty; }
+.amenities-track {
+  display: grid; grid-auto-flow: column; gap: var(--gap);
+  grid-auto-columns: calc((100% - 2 * var(--gap)) / 3);
+  overflow-x: auto; list-style: none; padding: 0; margin: 0;
+  scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: thin;
+}
+.amenities.ready .amenities-track { scrollbar-width: none; }
+.amenity { scroll-snap-align: start; min-width: 0; overflow-wrap: anywhere; }
+.amenity-media { position: relative; aspect-ratio: 4/5; overflow: hidden; background: var(--sand); }
+.amenity-media img { height: 100%; object-fit: cover; }
+.amenity-concept {
+  position: absolute; inset: -1.3%; background: url("assets/amenities.webp") no-repeat;
+  background-size: 300% 200%; background-position: var(--x, 0%) var(--y, 0%);
+}
+.amenity-pool, .amenity-lounge { --x: 50%; }
+.amenity-garden, .amenity-dining { --x: 100%; }
+.amenity-fitness, .amenity-lounge, .amenity-dining { --y: 100%; }
+.amenity-media span { position: absolute; right: 0; bottom: 0; font-size: .7rem; padding: .3rem .65rem; background: #10251fc9; color: white; }
+.amenity h3 { font: 400 clamp(1.65rem, 2.35vw, 2.6rem)/1.12 var(--serif); letter-spacing: -.035em; margin: 1.2rem 0 .55rem; }
+.amenity p { font-size: .93rem; color: #465a4e; line-height: 1.55; }
+.amenities-actions { display: flex; align-items: center; gap: .75rem; margin-top: 2rem; }
+.amenities-actions button { color: var(--deep); background: transparent; border: 1px solid #102c2670; border-radius: 50%; width: 46px; height: 46px; font-size: 1.25rem; }
+.amenities-actions button:hover { color: var(--paper); background: var(--deep); }
+.amenities-actions [data-auto] { font-size: .88rem; }
+.amenities-count { font: 1.05rem var(--serif); }
+.amenities-line { height: 1px; flex: 1; background: #102c2630; margin-inline: .5rem; }
+.amenities-line::before { content: ''; display: block; height: 2px; width: var(--seen); background: #885331; }
+@media (max-width: 60rem) {
+  .amenities-track { grid-auto-columns: calc((100% - var(--gap)) / 2); }
+}
+@media (max-width: 38rem) {
+  .amenities-track { grid-auto-columns: 87%; }
+  .amenities-actions { gap: .5rem; }
+}
+.amenities-actions [data-auto]::before {
+  content: ""; display: block; margin: auto; width: 0; height: 0;
+  border: 6px solid transparent; border-left: 10px solid currentColor; transform: translateX(4px);
+}
+.amenities-actions [data-auto][aria-pressed="true"]::before {
+  width: 10px; height: 13px; border: 0; border-inline: 3px solid currentColor; transform: none;
+}
+@media (max-width: 78rem) {
+  .amenities-actions { padding-right: 3.25rem; }
+  .amenities-line { margin-inline: 0; }
 }

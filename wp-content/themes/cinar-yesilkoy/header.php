@@ -17,6 +17,9 @@
         <a href="<?php echo esc_url( home_url( '/#mimari' ) ); ?>"><?php esc_html_e( 'Mimari', 'cinar-yesilkoy' ); ?></a>
         <a href="<?php echo esc_url( home_url( '/#galeri' ) ); ?>"><?php esc_html_e( 'Galeri', 'cinar-yesilkoy' ); ?></a>
         <a href="<?php echo esc_url( home_url( '/#planlar' ) ); ?>"><?php esc_html_e( 'Daire planları', 'cinar-yesilkoy' ); ?></a>
+        <?php if ( cinar_amenities() ) : ?>
+          <a href="<?php echo esc_url( home_url( '/#olanaklar' ) ); ?>"><?php esc_html_e( 'Olanaklar', 'cinar-yesilkoy' ); ?></a>
+        <?php endif; ?>
         <a href="<?php echo esc_url( home_url( '/#yasam' ) ); ?>"><?php esc_html_e( 'Yaşam', 'cinar-yesilkoy' ); ?></a>
         <a href="<?php echo esc_url( home_url( '/#konum' ) ); ?>"><?php esc_html_e( 'Konum', 'cinar-yesilkoy' ); ?></a>
       </nav>

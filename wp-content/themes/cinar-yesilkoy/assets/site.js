@@ -149,3 +149,93 @@ function setupHistory(root) {
 }
 
 document.querySelectorAll('.chronicle').forEach(setupHistory);
+
+function setupAmenities(root) {
+  const track = root.querySelector('.amenities-track');
+  const controls = root.querySelector('.amenities-actions');
+  const auto = controls.querySelector('[data-auto]');
+  const counter = controls.querySelector('.amenities-count');
+  const cards = [...track.children];
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let positions = [];
+  let current = 0;
+  let playing = !motion.matches;
+  let visible = false;
+  let timer;
+
+  function sync() {
+    current = positions.reduce((best, x, i) =>
+      Math.abs(x - track.scrollLeft) < Math.abs(positions[best] - track.scrollLeft) ? i : best, 0);
+    counter.textContent = (current + 1) + ' / ' + positions.length;
+    controls.style.setProperty('--seen', (current + 1) * 100 / positions.length + '%');
+  }
+
+  function go(index) {
+    const next = (index + positions.length) % positions.length;
+    track.scrollTo({ left: positions[next], behavior: motion.matches ? 'instant' : 'smooth' });
+  }
+
+  function schedule() {
+    clearInterval(timer);
+    auto.setAttribute('aria-pressed', String(playing));
+    if (playing && visible && !document.hidden && !controls.hidden && !track.matches(':hover')) {
+      timer = setInterval(() => go(current + 1), 4000);
+    }
+  }
+
+  function stop() {
+    playing = false;
+    schedule();
+  }
+
+  function measure() {
+    const end = track.scrollWidth - track.clientWidth;
+    positions = [...new Set(cards.map(card => {
+      const offset = card.offsetLeft - cards[0].offsetLeft;
+      return offset >= end - 1 ? end : offset;
+    }))];
+    controls.hidden = end <= 1;
+    sync();
+    schedule();
+  }
+
+  track.addEventListener('scroll', sync, { passive: true });
+  track.addEventListener('pointerenter', schedule);
+  track.addEventListener('pointerleave', schedule);
+  track.addEventListener('pointerdown', stop);
+  track.addEventListener('wheel', event => { if (event.deltaX) stop(); }, { passive: true });
+  root.addEventListener('focusin', event => {
+    if (event.target !== auto || event.target.matches(':focus-visible')) stop();
+  });
+  auto.addEventListener('click', () => {
+    playing = !playing;
+    schedule();
+  });
+  controls.querySelectorAll('[data-dir]').forEach(button => {
+    button.addEventListener('click', () => {
+      stop();
+      sync();
+      go(current + Number(button.dataset.dir));
+    });
+  });
+  track.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    sync();
+    const targets = { ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: positions.length - 1 };
+    if (!Object.hasOwn(targets, event.key)) return;
+    event.preventDefault();
+    stop();
+    go(targets[event.key]);
+  });
+  motion.addEventListener('change', stop);
+  document.addEventListener('visibilitychange', schedule);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting && entry.intersectionRatio >= .35;
+    schedule();
+  }, { threshold: [0, .35] }).observe(track);
+  new ResizeObserver(measure).observe(track);
+  root.classList.add('ready');
+  measure();
+}
+
+document.querySelectorAll('.amenities').forEach(setupAmenities);

@@ -9,7 +9,7 @@ from playwright.sync_api import sync_playwright, expect
 output = Path("screenshots")
 output.mkdir(exist_ok=True)
 reference_sections = ["baslangic", "proje", "galeri", "planlar", "konum", "iletisim"]
-sections = ["baslangic", "proje", "miras", "mimari", "konutlar", "galeri", "planlar", "yasam", "yesilkoy", "konum", "iletisim", "kapanis"]
+sections = ["baslangic", "proje", "miras", "mimari", "konutlar", "galeri", "planlar", "olanaklar", "yasam", "yesilkoy", "konum", "iletisim", "kapanis"]
 urls = {"wordpress": "http://127.0.0.1:9401/"}
 if len(sys.argv) > 1:
     urls["reference"] = sys.argv[1]
@@ -76,6 +76,22 @@ def exercise(page, width):
         page.locator("#planlar summary").nth(index).click()
         expect(page.locator(".plan").nth(index)).to_be_visible()
         assert page.evaluate("document.documentElement.scrollWidth") == width
+    amenities = page.locator(".amenities-track")
+    expect(amenities.locator("li")).to_have_count(6)
+    expect(page.locator("[data-auto]")).to_have_attribute("aria-pressed", "false")
+    assert page.evaluate("""async () => {
+        const image = new Image();
+        image.src = getComputedStyle(document.querySelector('.amenity-concept')).backgroundImage.slice(5,-2);
+        await image.decode();
+        return image.naturalWidth > 0;
+    }""")
+    page.locator("#olanaklar").screenshot(path=output / f"amenities-{width}.png")
+    page.locator('[data-dir="1"]').click()
+    page.wait_for_function("document.querySelector('.amenities-track').scrollLeft > 0")
+    amenities.press("End")
+    page.wait_for_function("() => { const t = document.querySelector('.amenities-track'); return t.scrollWidth - t.clientWidth - t.scrollLeft < 2; }")
+    amenities.press("ArrowRight")
+    page.wait_for_function("document.querySelector('.amenities-track').scrollLeft < 2")
     page.locator("#yesilkoy summary").last.click()
     expect(page.locator("#yesilkoy .text-link")).to_be_visible()
     assert page.evaluate("document.documentElement.scrollWidth") == width

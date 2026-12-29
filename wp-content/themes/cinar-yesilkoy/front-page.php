@@ -35,6 +35,7 @@
     get_template_part( 'template-parts/residences' );
     get_template_part( 'template-parts/gallery' );
     get_template_part( 'template-parts/apartment-selector' );
+    get_template_part( 'template-parts/amenities' );
     get_template_part( 'template-parts/life' );
     ?>
 

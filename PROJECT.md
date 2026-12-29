@@ -68,3 +68,11 @@ Use Appearance → Customize → Çınar · Tarihçe for each cleared image. Use
 The links are research references only. No third-party photographs are bundled or hotlinked. Confirm reproduction permission and attribution with the rights holder before publishing any archive material.
 
 The fixed button uses a direct wa.me link. Change or clear WhatsApp numarası in Çınar · Proje to override or hide it. This is separate from the footer phone. The visitor sends the message manually.
+
+## Services and facilities · 1.5.0
+
+The Olanaklar anchor follows apartment plans and precedes the Yeşilköy day section. Under Appearance → Customize → Çınar · Hizmetler ve olanaklar, edit the introduction and each card’s title, description and portrait image. A blank title hides that card. Clearing all six titles also removes the section and menu link.
+
+The six example amenities are editorial suggestions pending the developer’s specification. Keep the qualification in the introduction until confirmed. Replace the labelled generated concepts with approved 4:5 photography or renders. The theme uses its own local WebP and no third-party carousel scripts.
+
+Horizontal scrolling works without JavaScript. With JavaScript, the gallery advances every four seconds while visible, pauses on hover, and stops after direct interaction. Reduced motion disables initial autoplay. Test manual controls with the preview cookie control and WhatsApp button visible.
